@@ -1,0 +1,45 @@
+# OneFont GRPO Stage-2 training config.
+
+model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
+output_dir: ./checkpoints/grpo
+
+# Optional: separate reference model. Defaults to a clone of the policy.
+reference_model_path: null
+
+train_dataset: ./data/fontbench_grpo_train.jsonl
+
+# ---- optimisation -----------------------------------------------------------
+learning_rate: 4.0e-5
+weight_decay: 1.0
+num_train_epochs: 5
+batch_size: 1
+grad_accum: 4
+max_prompt_length: 2048
+max_completion_length: 1536
+num_generations: 4               # group size G for relative-advantage normalisation
+save_steps: 200
+
+# ---- reward composition -----------------------------------------------------
+# `reward_funcs` is a whitespace-separated list of names from the
+# reward_funcs_registry.
+# `reward_weights` is the per-reward weight; the trainer multiplies each
+# reward by its weight, SUMS across rewards, then z-normalises across the
+# G group to produce the advantage.
+reward_funcs: "think tool style visual"
+reward_weights:
+  think:  1.0
+  tool:   1.0
+  style:  0.8
+  visual: 0.5
+
+# ---- GRPO loss hyperparameters ----------------------------------------------
+# PPO-style clipped surrogate with a KL penalty:
+#   J = E[ min(ρ·Â, clip(ρ, 1-ε_low, 1+ε_high)·Â) - β·KL(π_Θ || π_ref) ]
+kl_beta: 0.04
+clip_epsilon: 0.2          # symmetric clip; set kl_beta=0 to drop reference model.
+clip_epsilon_high: null    # set e.g. 0.28 for an asymmetric clip.
+
+# ---- training plumbing ------------------------------------------------------
+gradient_checkpointing: true
+attn_implementation: "flash_attention_2"
+resume_from_checkpoint: true

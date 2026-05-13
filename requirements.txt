@@ -1,0 +1,29 @@
+# Core stack — matches JarvisArt's pinning style.
+torch>=2.3
+transformers>=4.45
+trl>=0.17                                # vision-LM GRPO support — see src/grpo/trainer.py docstring
+packaging                                # version guard inside trainer.py
+peft>=0.12
+accelerate>=0.34
+deepspeed>=0.14
+datasets>=2.20
+pyyaml
+pillow
+numpy
+scipy
+opencv-python
+
+# Tool-routing helpers
+json_repair    # robust JSON fixer; same as JarvisArt's lrc_tools_reward.py uses
+
+# Reward dependencies
+git+https://github.com/openai/CLIP.git   # CLIP score for R_style
+easyocr                                  # OCR check for R_style & ΨV
+hpsv2                                    # HPSv2 for R_visual & ΨV
+
+# LLM clients for the data construction pipeline
+openai                                   # generic SDK (also works for DeepSeek)
+google-generativeai                      # Gemini2-Pro
+
+# Optional — only needed if you launch the inference Gradio demo
+gradio>=4.0

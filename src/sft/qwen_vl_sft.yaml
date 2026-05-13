@@ -1,0 +1,37 @@
+# Stage-1 SFT config (LLaMA-Factory full-finetune format).
+
+### model -------------------------------------------------------------------
+model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
+trust_remote_code: true
+
+### method ------------------------------------------------------------------
+stage: sft
+do_train: true
+finetuning_type: full
+deepspeed: ds_z3_config.json
+
+### dataset -----------------------------------------------------------------
+dataset_dir: ./data
+dataset: fontbench_sft           # registered in dataset_info.json
+template: qwen2_vl
+cutoff_len: 4096
+max_samples: 260000
+overwrite_cache: true
+
+### output ------------------------------------------------------------------
+output_dir: ./checkpoints/sft
+logging_steps: 10
+save_steps: 500
+plot_loss: true
+overwrite_output_dir: true
+
+### training ----------------------------------------------------------------
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 4.0e-5
+weight_decay: 1.0
+num_train_epochs: 5
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+ddp_timeout: 180000000

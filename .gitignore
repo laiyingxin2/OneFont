@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.installed.cfg
+*.egg
+
+# Virtualenv / conda
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Project artefacts (machine-specific)
+checkpoints/
+data/
+outputs/
+inputs/
+runs/
+logs/
+*.log
+.cache/
+hf_cache/
+wandb/
+
+# JSON IO files emitted by the tool runtime
+input.json
+*.tmp
+
+# Training intermediates
+*.pth
+*.bin
+*.safetensors
+*.lrtemplate
+
+# Test artefacts
+.pytest_cache/
+.coverage
+htmlcov/
