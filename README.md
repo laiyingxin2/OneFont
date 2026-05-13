@@ -1,6 +1,6 @@
 <div align="center">
 
-  # 🅾️ OneFont &middot; A Unified Agent for End-to-End Font Creation
+  # OneFont &middot; A Unified Agent for End-to-End Font Creation
   ### <em>AAAI 2026</em>
 
   <a href="https://ojs.aaai.org/index.php/AAAI/article/view/37019"><img src="https://img.shields.io/badge/AAAI-2026-b31b1b.svg" alt="Paper"></a>
@@ -16,7 +16,7 @@
     Yufei Liu<sup>1</sup>,
     Guoqing Yang<sup>1</sup>,
     Jiaxing Chai<sup>1</sup>,
-    <a href="https://scholar.google.com">Zhiming Luo</a><sup>1,2†</sup>,
+    Zhiming Luo<sup>1</sup>,
     Shaozi Li<sup>1,2</sup>
   </p>
 </div>
@@ -28,10 +28,10 @@
     <sup>3</sup>Graph Origin
   </p>
   <p>
-    <sub><sup>*</sup>First author &nbsp; <sup>†</sup>Corresponding author</sub>
+    <sub><sup>*</sup>First author</sub>
   </p>
   <p>
-    📧 <code>laiyingxin2@gmail.com</code> &nbsp; · &nbsp; <code>zhiming.luo@xmu.edu.cn</code>
+    Contact: <code>laiyingxin2@gmail.com</code>
   </p>
 </div>
 
